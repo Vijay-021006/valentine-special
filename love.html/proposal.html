@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+
+body {
+    margin:0;
+    overflow:hidden;
+    font-family: Arial, sans-serif;
+    background: #ffd6e7;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+
+/* Main box */
+.container {
+    z-index:10;
+}
+
+h1 {
+    font-size: 40px;
+    color:#ff2e75;
+}
+
+button {
+    padding:15px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+#yesBtn {
+    background:#ff4d88;
+    color:white;
+}
+
+#noBtn {
+    background:white;
+    color:#ff4d88;
+    position:absolute;
+}
+
+/* floating hearts */
+.heart {
+    position:absolute;
+    color:#ff4d88;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(100vh);
+        opacity:1;
+    }
+    to {
+        transform: translateY(-10vh);
+        opacity:0;
+    }
+}
+
+/* balloons */
+.balloon {
+    position:absolute;
+    width:40px;
+    height:50px;
+    background:#ff99bb;
+    border-radius:50%;
+    animation: floatBalloon 8s linear infinite;
+}
+
+@keyframes floatBalloon {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-120vh); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will you be mine forever? ❤️</h1>
+
+    <button id="yesBtn" onclick="yesClicked()">YES</button>
+    <button id="noBtn">NO</button>
+</div>
+
+<script>
+
+/* YES button action */
+function yesClicked() {
+    document.body.innerHTML = `
+        <h1 style="color:#ff2e75; font-size:50px;">
+        ❤️ You just made me the happiest person ❤️
+        </h1>
+    `;
+}
+
+/* NO button runs away */
+const noBtn = document.getElementById("noBtn");
+
+function moveButton() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+/* Create floating hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (20 + Math.random()*20) + "px";
+    heart.style.animationDuration = (3 + Math.random()*5) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{ heart.remove(); },8000);
+}
+setInterval(createHeart, 300);
+
+/* Create balloons */
+function createBalloon() {
+    const balloon = document.createElement("div");
+    balloon.classList.add("balloon");
+    balloon.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(balloon);
+
+    setTimeout(()=>{ balloon.remove(); },8000);
+}
+setInterval(createBalloon, 1200);
+
+</script>
+
+</body>
+</html>
